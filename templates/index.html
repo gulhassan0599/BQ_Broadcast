@@ -76,6 +76,40 @@
                 </div>
                 
                 <div class="actions-section">
+                    <!-- Light/Dark Theme Toggle -->
+                    <div class="theme-toggle-wrapper">
+                        <label class="theme-switch" for="checkbox-theme" title="Toggle Light/Dark Theme">
+                            <input type="checkbox" id="checkbox-theme">
+                            <div class="slider-round">
+                                <svg class="sun-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="12" cy="12" r="5"></circle>
+                                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                                </svg>
+                                <svg class="moon-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                </svg>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Export to CSV -->
+                    <button class="btn btn-secondary" id="btn-export-csv" title="Export current feed to CSV">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Export CSV</span>
+                    </button>
+
+                    <!-- Refresh Feed -->
                     <button class="btn btn-primary" id="btn-refresh" title="Refresh Release Notes">
                         <svg class="icon spinner-icon" id="refresh-spinner" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
@@ -120,11 +154,48 @@
             <section class="feed-section">
                 <!-- Loader placeholder -->
                 <div class="loader-container" id="feed-loader">
-                    <div class="double-bounce-spinner">
-                        <div class="double-bounce1"></div>
-                        <div class="double-bounce2"></div>
+                    <div class="skeleton-grid">
+                        <div class="skeleton-card">
+                            <div class="skeleton-header">
+                                <div class="skeleton-badge"></div>
+                                <div class="skeleton-date"></div>
+                            </div>
+                            <div class="skeleton-title"></div>
+                            <div class="skeleton-body">
+                                <div class="skeleton-line"></div>
+                                <div class="skeleton-line"></div>
+                                <div class="skeleton-line short"></div>
+                            </div>
+                            <div class="skeleton-footer"></div>
+                        </div>
+                        <div class="skeleton-card">
+                            <div class="skeleton-header">
+                                <div class="skeleton-badge"></div>
+                                <div class="skeleton-date"></div>
+                            </div>
+                            <div class="skeleton-title"></div>
+                            <div class="skeleton-body">
+                                <div class="skeleton-line"></div>
+                                <div class="skeleton-line"></div>
+                                <div class="skeleton-line short"></div>
+                            </div>
+                            <div class="skeleton-footer"></div>
+                        </div>
+                        <div class="skeleton-card">
+                            <div class="skeleton-header">
+                                <div class="skeleton-badge"></div>
+                                <div class="skeleton-date"></div>
+                            </div>
+                            <div class="skeleton-title"></div>
+                            <div class="skeleton-body">
+                                <div class="skeleton-line"></div>
+                                <div class="skeleton-line"></div>
+                                <div class="skeleton-line short"></div>
+                            </div>
+                            <div class="skeleton-footer"></div>
+                        </div>
                     </div>
-                    <p>Fetching latest release notes...</p>
+                    <p class="skeleton-loading-text">Fetching latest release notes...</p>
                 </div>
 
                 <!-- Empty state -->
@@ -134,7 +205,8 @@
                         <path d="M8 12h8"></path>
                     </svg>
                     <h3>No updates found</h3>
-                    <p>Try adjusting your search keywords or filter badges.</p>
+                    <p id="empty-state-desc">Try adjusting your search keywords or filter badges.</p>
+                    <button class="btn btn-secondary btn-sm" id="btn-reset-filters" style="margin-top: 1rem;">Reset Search & Filters</button>
                 </div>
 
                 <!-- Cards grid -->
@@ -192,6 +264,13 @@
             </div>
 
             <footer class="modal-footer">
+                <button class="btn btn-secondary" id="btn-modal-copy" title="Copy tweet text to clipboard" style="margin-right: auto;">
+                    <svg class="icon" id="copy-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span id="copy-btn-text">Copy Text</span>
+                </button>
                 <button class="btn btn-secondary" id="btn-modal-cancel">Cancel</button>
                 <button class="btn btn-twitter" id="btn-modal-tweet">
                     <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -203,6 +282,14 @@
             </footer>
         </div>
     </div>
+
+    <!-- Back to top button -->
+    <button id="btn-back-to-top" class="btn-back-to-top hidden" title="Back to top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
 
     <!-- JS script -->
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
